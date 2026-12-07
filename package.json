@@ -1,0 +1,87 @@
+{
+  "name": "aigent-desktop",
+  "productName": "Aigent Desktop",
+  "description": "Desktop chat with OpenAI-compatible models and agents using built-in workspace and MCP tools.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Aigent Chat contributors",
+  "private": true,
+  "main": "./dist/main.js",
+  "scripts": {
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "check": "tsc --noEmit",
+    "test": "tsc --outDir .test-out && node --test .test-out/test/*.test.js",
+    "start": "npm run compile && electron .",
+    "icon": "electron scripts/make-icon.mjs",
+    "dist": "npm run compile && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "@vscode/ripgrep": "^1.18.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.0",
+    "ignore": "7.0.12",
+    "jsdom": "^30.1.2",
+    "markdown-it": "^15.0.2",
+    "monaco-editor": "^0.58.0",
+    "picomatch": "4.0.7",
+    "typescript": "^5.9.0",
+    "zod": "4.6.7"
+  },
+  "build": {
+    "appId": "com.aigent.desktop",
+    "productName": "Aigent Desktop",
+    "copyright": "Copyright (c) 2026 Aigent Chat contributors",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "package.json",
+      "settings-schema.json",
+      "dist/**/*",
+      "!dist/**/*.map",
+      "media/**/*"
+    ],
+    "extraFiles": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.txt"
+    ],
+    "asarUnpack": [
+      "node_modules/@vscode/ripgrep-*/bin/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aigent Desktop",
+      "deleteAppDataOnUninstall": false,
+      "license": "LICENSE",
+      "artifactName": "Aigent-Desktop-Setup-${version}-x64.${ext}"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}

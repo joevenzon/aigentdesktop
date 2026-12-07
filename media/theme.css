@@ -1,0 +1,82 @@
+/*
+ * Defines the app's fonts and colors as CSS variables, shared by every window's styles. Dark
+ * values apply when the page prefers a dark color scheme, which follows the
+ * app's theme setting (or the system's mode when that setting is System); light values otherwise.
+ */
+:root {
+  --font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-size: 13px;
+  --editor-font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+
+  /* Light theme. */
+  --foreground: #1f2328;
+  --descriptionForeground: #636c76;
+  --errorForeground: #c4314b;
+  --editorWarning-foreground: #9a6700;
+  --focusBorder: #2f6fdf;
+  --editor-background: #ffffff;
+  --sideBar-background: #f7f7f8;
+  --panel-border: #d8dbe0;
+  --toolbar-hoverBackground: rgba(99, 108, 118, 0.12);
+  --button-background: #2f6fdf;
+  --button-foreground: #ffffff;
+  --button-hoverBackground: #2560c7;
+  --button-secondaryBackground: #e4e6ea;
+  --button-secondaryForeground: #1f2328;
+  --button-secondaryHoverBackground: #d6d9de;
+  --input-background: #ffffff;
+  --input-border: #c9ced6;
+  --input-foreground: #1f2328;
+  --input-placeholderForeground: #8b939d;
+  --inputValidation-errorBackground: #fbe9ec;
+  --inputValidation-infoBackground: #e8f0fd;
+  --inputValidation-infoBorder: #2f6fdf;
+  --list-activeSelectionBackground: #dbe6fb;
+  --list-activeSelectionForeground: #1f2328;
+  --textBlockQuote-background: #f0f1f3;
+  --textBlockQuote-border: #c9ced6;
+  --textCodeBlock-background: #eef0f2;
+  --textLink-foreground: #1f62d0;
+  --textLink-activeForeground: #174ea6;
+  --gitDecoration-addedResourceForeground: #1a7f37;
+  --gitDecoration-deletedResourceForeground: #c4314b;
+  --scrollbarSlider-background: rgba(99, 108, 118, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Dark theme: near-white text on deep gray, with borders and muted text kept clearly visible. */
+  :root {
+    --foreground: #ededef;
+    --descriptionForeground: #b1b6bf;
+    --errorForeground: #ff9b87;
+    --editorWarning-foreground: #f2d29e;
+    --focusBorder: #5c98ff;
+    --editor-background: #1e1e1e;
+    --sideBar-background: #1e1e1e;
+    --panel-border: #474c56;
+    --toolbar-hoverBackground: rgba(190, 196, 206, 0.16);
+    --button-background: #3b72f0;
+    --button-foreground: #ffffff;
+    --button-hoverBackground: #5084f3;
+    --button-secondaryBackground: #3a3e46;
+    --button-secondaryForeground: #f3f4f6;
+    --button-secondaryHoverBackground: #484d57;
+    --input-background: #232529;
+    --input-border: #565c68;
+    --input-foreground: #ededef;
+    --input-placeholderForeground: #9ba1ab;
+    --inputValidation-errorBackground: #5c1f1f;
+    --inputValidation-infoBackground: #1d3660;
+    --inputValidation-infoBorder: #5c98ff;
+    --list-activeSelectionBackground: #33415f;
+    --list-activeSelectionForeground: #ffffff;
+    --textBlockQuote-background: #24262a;
+    --textBlockQuote-border: #6b717d;
+    --textCodeBlock-background: #26282d;
+    --textLink-foreground: #7fb0ff;
+    --textLink-activeForeground: #a9caff;
+    --gitDecoration-addedResourceForeground: #86dca3;
+    --gitDecoration-deletedResourceForeground: #ff9b87;
+    --scrollbarSlider-background: rgba(190, 196, 206, 0.35);
+  }
+}

@@ -1,0 +1,48 @@
+/* Shared styles for the app's own windows: the prompt and the welcome screen. Colors come from theme.css. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  color: var(--foreground); background: var(--sideBar-background);
+  font-family: var(--font-family); font-size: var(--font-size);
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 15px; font-weight: 600; }
+h2 { font-size: 13px; font-weight: 600; }
+button, input, select { font: inherit; }
+button { cursor: pointer; border: 1px solid transparent; border-radius: 5px; padding: 6px 12px; color: var(--foreground); background: transparent; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, li:focus-visible { outline: 1px solid var(--focusBorder); outline-offset: 2px; }
+.primary { background: var(--button-background); color: var(--button-foreground); }
+.primary:hover:not(:disabled) { background: var(--button-hoverBackground); }
+.secondary { background: var(--button-secondaryBackground); color: var(--button-secondaryForeground); }
+.secondary:hover:not(:disabled) { background: var(--button-secondaryHoverBackground); }
+.link { color: var(--textLink-foreground); padding: 2px 4px; }
+.link:hover { color: var(--textLink-activeForeground); text-decoration: underline; }
+input, select { width: 100%; border: 1px solid var(--input-border); border-radius: 5px; padding: 7px 8px; background: var(--input-background); color: var(--input-foreground); }
+input::placeholder { color: var(--input-placeholderForeground); }
+label { display: flex; flex-direction: column; gap: 4px; }
+.hint { color: var(--descriptionForeground); font-size: 12px; line-height: 1.5; }
+.error { color: var(--errorForeground); font-size: 12px; }
+.success { color: var(--gitDecoration-addedResourceForeground); font-size: 12px; }
+[hidden] { display: none !important; }
+
+/* Prompt window. */
+.prompt form { display: flex; flex-direction: column; gap: 10px; padding: 16px; height: 100%; }
+.prompt ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; border: 1px solid var(--panel-border); border-radius: 5px; }
+.prompt li { padding: 6px 8px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.prompt li[aria-selected="true"] { background: var(--list-activeSelectionBackground); color: var(--list-activeSelectionForeground); }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: auto; }
+
+/* Welcome window. */
+.welcome main { max-width: 560px; margin: 0 auto; padding: 36px 28px; display: flex; flex-direction: column; gap: 22px; }
+.welcome header { display: flex; align-items: center; gap: 12px; }
+.brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--button-background); color: var(--button-foreground); font-weight: 700; font-size: 18px; }
+.welcome section { display: flex; flex-direction: column; gap: 10px; }
+.welcome .recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.welcome .recent li { display: flex; align-items: center; gap: 6px; }
+.welcome .recent .open { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.welcome .recent .remove { color: var(--descriptionForeground); padding: 2px 8px; }
+.welcome .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.welcome .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.card { border: 1px solid var(--panel-border); border-radius: 8px; padding: 16px; background: var(--editor-background); display: flex; flex-direction: column; gap: 12px; }
+.fields { display: flex; flex-direction: column; gap: 10px; }

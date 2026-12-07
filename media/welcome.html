@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self';">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="dialogs.css">
+  <title>Aigent Desktop</title>
+</head>
+<body class="welcome">
+  <main>
+    <header>
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <div><h1>Aigent Desktop</h1><p id="version" class="hint"></p></div>
+    </header>
+
+    <section id="setup" class="card" hidden aria-labelledby="setupHeading">
+      <h2 id="setupHeading">Set up your model</h2>
+      <p class="hint">Aigent talks to any OpenAI-compatible endpoint. You can add more model profiles later in Settings.</p>
+      <form id="setupForm" novalidate>
+        <div class="fields">
+          <label>API endpoint<input id="endpointUrl" type="url" required value="https://api.openai.com/v1"></label>
+          <div class="grid">
+            <label>API format
+              <select id="apiMode">
+                <option value="responses">Responses</option>
+                <option value="chatCompletions">Chat Completions</option>
+              </select>
+            </label>
+            <label>Model<input id="model" type="text" required placeholder="Model ID" spellcheck="false"></label>
+          </div>
+          <label>API key (optional)<input id="apiKey" type="password" autocomplete="off" placeholder="Leave blank for local endpoints"></label>
+          <p class="hint">The key is encrypted for your Windows account and is sent only to this endpoint.</p>
+          <p id="setupStatus" role="status" hidden></p>
+          <div class="row">
+            <button id="testButton" type="button" class="secondary">Test connection</button>
+            <button id="saveButton" type="submit" class="primary">Save and continue</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="folders" aria-labelledby="foldersHeading">
+      <h2 id="foldersHeading">Open a folder to chat</h2>
+      <p class="hint">The folder becomes the workspace for file tools, Bash, and project instructions.</p>
+      <div class="row"><button id="openFolder" type="button" class="primary">Open Folder…</button></div>
+      <div id="recentSection" hidden>
+        <h2>Recent</h2>
+        <ul id="recent" class="recent"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="welcome.js"></script>
+</body>
+</html>

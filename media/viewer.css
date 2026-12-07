@@ -1,0 +1,46 @@
+/* Viewer pane: a tab strip, a path line, an optional notice, and the editor filling the rest. Colors come from theme.css. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  display: flex; flex-direction: column;
+  color: var(--foreground); background: var(--editor-background);
+  font-family: var(--font-family); font-size: var(--font-size);
+}
+
+/* Tab strip: scrolls sideways when tabs do not fit. */
+#tabs {
+  display: flex; flex: none; overflow-x: auto; scrollbar-width: thin;
+  background: var(--sideBar-background); border-bottom: 1px solid var(--panel-border);
+}
+.tab {
+  display: flex; align-items: center; gap: 4px; flex: none; max-width: 260px; padding: 0 4px 0 12px; height: 34px;
+  border-right: 1px solid var(--panel-border); color: var(--descriptionForeground); cursor: pointer; user-select: none;
+}
+.tab:hover { background: var(--toolbar-hoverBackground); }
+.tab[aria-selected="true"] { color: var(--foreground); background: var(--editor-background); box-shadow: inset 0 2px 0 var(--focusBorder); }
+.tab:focus-visible { outline: 1px solid var(--focusBorder); outline-offset: -1px; }
+.tab .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab .kind { font-size: 11px; color: var(--descriptionForeground); }
+.tab .close {
+  flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 4px;
+  font: inherit; font-size: 15px; line-height: 1; color: inherit; background: transparent; cursor: pointer;
+}
+.tab .close:hover { background: var(--toolbar-hoverBackground); }
+
+/* Path line, with the two side labels for a diff. */
+#info {
+  display: flex; align-items: center; gap: 12px; flex: none; padding: 4px 12px; min-height: 24px;
+  color: var(--descriptionForeground); border-bottom: 1px solid var(--panel-border); font-size: 12px;
+}
+#path { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: text; }
+#labels { display: flex; gap: 8px; flex: none; }
+#labels span { padding: 0 6px; border-radius: 3px; background: var(--textCodeBlock-background); }
+
+#notice {
+  flex: none; margin: 0; padding: 6px 12px; font-size: 12px;
+  background: var(--inputValidation-infoBackground); border-bottom: 1px solid var(--inputValidation-infoBorder);
+}
+
+#editors { position: relative; flex: 1; min-height: 0; }
+#fileEditor, #diffEditor { position: absolute; inset: 0; }
+[hidden] { display: none !important; }

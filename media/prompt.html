@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self';">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="dialogs.css">
+  <title>Aigent</title>
+</head>
+<body class="prompt">
+  <form id="form">
+    <h1 id="title"></h1>
+    <p id="message" class="hint"></p>
+    <input id="input" type="text" autocomplete="off" spellcheck="false" hidden>
+    <ul id="list" role="listbox" hidden></ul>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="actions">
+      <button id="cancel" type="button" class="secondary">Cancel</button>
+      <button id="ok" type="submit" class="primary">OK</button>
+    </div>
+  </form>
+  <script src="prompt.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+*.vsix
+.env
+*.log
+.npm-cache/
+.test-out/
+.aigentcode/
+plans/
+file-interface-mcp/
+release/
